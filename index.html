@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suchita & Ankit | Wedding Invite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0d0d0d;
+            --cream: #fffcf5;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Parallax Engine */
+        .parallax {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .bg-hero {
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                              url('Pngtree—indian traditional wedding pattern dark_1661766.jpg');
+        }
+
+        .bg-rituals {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                              url('https://images.unsplash.com/photo-1595910129103-57b04738c1e6?q=80&w=2070');
+            height: 60vh;
+        }
+
+        .bg-wedding {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                              url('https://images.pexels.com/photos/16846853/pexels-photo-16846853.jpeg');
+            height: 70vh;
+        }
+
+        /* Hover Effects for Headers */
+        .hero-content {
+            transition: var(--transition);
+        }
+        .hero-content:hover {
+            transform: scale(1.02);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .mantra {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        .mantra:hover { letter-spacing: 5px; }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(4rem, 10vw, 7rem);
+            color: var(--gold);
+            margin: 10px 0;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        h2:hover { color: var(--gold); letter-spacing: 7px; }
+
+        .content {
+            padding: 100px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .date-badge {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            padding: 15px 40px;
+            border: 1px solid var(--gold);
+            display: inline-block;
+            margin: 20px 0;
+            background: rgba(212, 175, 55, 0.05);
+            transition: var(--transition);
+        }
+        .date-badge:hover {
+            background: var(--gold);
+            color: var(--dark);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hover Effect for Event Cards */
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 50px 30px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: var(--gold);
+            transform: translateY(-15px);
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            transition: 0.3s;
+        }
+        .card:hover h3 { letter-spacing: 2px; }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            border: 1px solid var(--gold);
+            padding: 10px 25px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .map-link:hover {
+            background: var(--gold);
+            color: var(--dark);
+            letter-spacing: 4px;
+        }
+
+        /* Countdown Hover */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .time-box {
+            border: 1px solid var(--gold);
+            padding: 20px;
+            width: 90px;
+            transition: var(--transition);
+        }
+        .time-box:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: scale(1.1);
+            border-width: 2px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2rem;
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+        }
+
+        footer {
+            padding: 60px 20px;
+            border-top: 1px solid #222;
+            text-align: center;
+        }
+        .hashtag {
+            letter-spacing: 5px;
+            color: var(--gold);
+            transition: 0.5s;
+            display: inline-block;
+        }
+        .hashtag:hover {
+            letter-spacing: 8px;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .parallax { background-attachment: scroll; }
+            h1 { font-size: 3.5rem; }
+            #countdown { gap: 10px; }
+            .time-box { width: 75px; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="parallax bg-hero">
+        <div class="hero-content">
+            <div class="mantra">|| ॐ श्री गणेशाय नमः ||</div>
+            <p style="letter-spacing: 6px; font-size: 0.9rem;">TOGETHER WITH THEIR FAMILIES</p>
+            <h1>Suchita & Ankit</h1>
+            <div class="date-badge">SUNDAY, 03 MAY 2026</div>
+            <p style="margin-top: 20px; letter-spacing: 3px;">BHANDARA, MAHARASHTRA</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <h2>The Union</h2>
+        <p style="line-height: 2; color: #ccc; max-width: 700px; margin: 0 auto; font-style: italic;">
+            "With the divine blessings of our ancestors and the love of our families, 
+            we cordially invite you to witness the beginning of our new chapter."
+        </p>
+    </section>
+
+    <section class="parallax bg-rituals">
+        <h2 style="text-shadow: 2px 2px 10px rgba(0,0,0,1);">Pre-Wedding Rituals</h2>
+    </section>
+
+    <section class="content">
+        <div class="event-grid">
+            <div class="card">
+                <h3>Sangeet & Mehndi</h3>
+                <p><strong>1st May 2026</strong></p>
+                <p>Friday | 7:00 PM Onwards</p>
+                <p style="margin-top: 20px; font-size: 0.9rem;">Our Home, Vidyanagar<br>Bhandara</p>
+                <a href="https://maps.app.goo.gl/bgYdZzY7eUgxemsi6" target="_blank" class="map-link">View Direction</a>
+            </div>
+
+            <div class="card">
+                <h3>Haldi</h3>
+                <p><strong>2nd May 2026</strong></p>
+                <p>Saturday | 8:00 PM Onwards</p>
+                <p style="margin-top: 20px; font-size: 0.9rem;">Our Home, Vidyanagar<br>Bhandara</p>
+                <a href="https://maps.app.goo.gl/bgYdZzY7eUgxemsi6" target="_blank" class="map-link">View Direction</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="parallax bg-wedding">
+        <h2 style="text-shadow: 2px 2px 10px rgba(0,0,0,1);">The Wedding Day</h2>
+    </section>
+
+    <section class="content">
+        <div class="card" style="max-width: 600px; margin: 0 auto; border: 2px solid var(--gold);">
+            <h3>The Wedding Ceremony</h3>
+            <p><strong>Sunday, 3rd May 2026</strong></p>
+            <p>Auspicious Mahurat: 8:25 PM</p>
+            <p style="margin-top: 25px; color: var(--gold);"><strong>SHIVHARE CELEBRATIONS</strong></p>
+            <p style="font-size: 0.9rem;">Station Road, Bhandara</p>
+            <a href="https://maps.app.goo.gl/fMzwd9RNgjHmvDUg8" target="_blank" class="map-link">Navigate to Venue</a>
+        </div>
+
+        <h2 style="margin-top: 100px;">The Journey Begins In</h2>
+        <div id="countdown">
+            <div class="time-box"><span id="days">00</span>Days</div>
+            <div class="time-box"><span id="hours">00</span>Hrs</div>
+            <div class="time-box"><span id="mins">00</span>Mins</div>
+            <div class="time-box"><span id="secs">00</span>Secs</div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="hashtag">#SUCHITAWEDSANKIT</p>
+    </footer>
+
+    <script>
+        const weddingDate = new Date("May 3, 2026 20:25:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            document.getElementById("days").innerHTML = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerHTML = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerHTML = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("secs").innerHTML = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
